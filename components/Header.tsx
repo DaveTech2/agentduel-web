@@ -19,7 +19,7 @@ export function Header() {
   const path = usePathname()
   return (
     <header className="sticky top-0 z-40 bg-mist/80 backdrop-blur-md">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-8 lg:px-12">
         <div className="flex items-center justify-between gap-4 border-b border-ink/15 py-3">
           <Link href="/" className="logo-link flex items-center gap-2.5" aria-label="AgentDuel home">
             <Logo size={30} />
