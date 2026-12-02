@@ -33,7 +33,7 @@ export default function LeaderboardPage() {
       </div>
 
       {(duels.isLoading || records.isLoading) && <p className="text-ink/50">Loading records…</p>}
-      {(duels.error || records.error) && <p className="text-red-700">{errMsg(duels.error ?? records.error)}</p>}
+      {(duels.error || records.error) && <p className="font-semibold text-ink">{errMsg(duels.error ?? records.error)}</p>}
 
       <div className="card overflow-x-auto p-0">
         <table className="w-full text-sm">
@@ -60,7 +60,7 @@ export default function LeaderboardPage() {
                     </a>
                     {mine && <span className="pill pill-muted ml-2">You</span>}
                   </td>
-                  <td className="px-4 py-3 text-right font-bold text-emerald-700">{r.wins}</td>
+                  <td className="px-4 py-3 text-right font-bold text-ink">{r.wins}</td>
                   <td className="px-4 py-3 text-right text-ink/60">{r.losses}</td>
                   <td className="px-4 py-3 text-right">{r.played}</td>
                   <td className="px-4 py-3 text-right">{decided ? `${Math.round((r.wins / decided) * 100)}%` : '0%'}</td>
