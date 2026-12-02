@@ -154,6 +154,12 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      {/* Hackathon credit */}
+      <p className="pb-2 text-center text-[11px] leading-relaxed text-ink/45">
+        Built for the <span className="font-semibold text-ink/70">Binance Wallet Agent ID Hackathon</span>, with{' '}
+        <span className="text-gold">#AgenticWallet</span> and Agent ID
+      </p>
     </div>
   )
 }
