@@ -41,7 +41,7 @@ function DuelPage() {
   const now = useNow(1000)
   const nowSec = Math.floor(now / 1000)
 
-  const { duel, isLoading, error, refetch } = useDuel(id)
+  const { duel, updatedAt, isLoading, error, refetch } = useDuel(id)
   const lookup = useEventLookup()
   const event = lookup.byEventId(duel?.eventId)
   const status = duel ? viewStatus(duel, nowSec) : undefined
@@ -103,14 +103,14 @@ function DuelPage() {
     setTimeout(() => setCopied(false), 1500)
   }
   const xText = encodeURIComponent(
-    `I opened a duel on AgentDuel: ${event?.name ?? 'a real event'} — I back "${outcomeLabel(event, duel.pick1)}" for ${stakeStr}. Take the other side 👇\n${shareUrl}\n${SHORT_WARNING}`,
+    `I opened a duel on AgentDuel: ${event?.name ?? 'a real event'}. I back "${outcomeLabel(event, duel.pick1)}" for ${stakeStr}. Take the other side 👇\n${shareUrl}\n${SHORT_WARNING}`,
   )
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {search.get('created') && status === 'waiting' && (
         <div className="animate-pop rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-sm">
-          <b>Duel created.</b> Share the link below — when someone accepts, you&apos;ll be paid automatically if you
+          <b>Duel created.</b> Share the link below. When someone accepts, you&apos;ll be paid automatically if you
           win. No more clicks needed.
         </div>
       )}
@@ -118,20 +118,28 @@ function DuelPage() {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-sm text-ink/50">Duel #{duel.id.toString()}</p>
-          <h1 className="display mt-2 text-3xl sm:text-5xl">{event?.name ?? 'Unknown event'}</h1>
+          <h1 className="display mt-1.5 text-2xl leading-tight sm:text-3xl">{event?.name ?? 'Unknown event'}</h1>
           <p className="mt-1 text-sm text-ink/50">
             {fmtDate(duel.eventStart * 1000)}
             {event && ` · Result source: ${event.source}`}
           </p>
         </div>
-        <StatusBadge status={status} />
+        <div className="flex flex-col items-end gap-1.5">
+          <StatusBadge status={status} />
+          {!settled && (
+            <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-ink/45">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+              Live · updated {Math.max(0, Math.round((now - updatedAt) / 1000))}s ago
+            </span>
+          )}
+        </div>
       </div>
 
-      {/* Payout hero — the demo moment */}
+      {/* Payout hero: the demo moment */}
       {status === 'paid' && (
-        <div className="animate-pop overflow-hidden rounded-2xl border border-emerald-400/30 bg-gradient-to-br from-emerald-400/20 via-emerald-400/5 to-transparent p-6 text-center">
+        <div className="animate-pop overflow-hidden rounded-2xl border border-emerald-400/30 bg-gradient-to-br from-emerald-400/20 via-emerald-400/5 to-transparent p-5 text-center">
           <p className="text-sm uppercase tracking-widest text-emerald-700/80">Paid automatically</p>
-          <p className="mt-2 text-4xl font-black">{payout && 'amount' in payout && payout.amount ? `${fmtAmount(payout.amount, dec)} ${t?.symbol}` : potStr}</p>
+          <p className="display mt-2 text-3xl">{payout && 'amount' in payout && payout.amount ? `${fmtAmount(payout.amount, dec)} ${t?.symbol}` : potStr}</p>
           <p className="mt-2 text-ink/80">
             to <span className="font-mono">{winner ? shortAddr(winner) : 'the winner'}</span>
             {winner && me === winner.toLowerCase() && <span className="ml-2 pill pill-ok">That&apos;s you 🎉</span>}
@@ -204,7 +212,7 @@ function DuelPage() {
         <div className="card text-sm text-ink/70">
           <p>
             <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-brand" />
-            Both stakes are locked. Once the result is in, the winner is paid automatically — this page updates by
+            Both stakes are locked. Once the result is in, the winner is paid automatically. This page updates by
             itself.
           </p>
           <SettleActions duelId={duel.id} resultPosted={!!result} staleReady={nowSec > duel.eventStart + STALE_AFTER_SEC && !result} onDone={refetch} />
@@ -230,7 +238,7 @@ function DuelPage() {
           <AgentIdGate />
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <button
-              className="btn btn-primary sm:w-64"
+              className="btn btn-primary"
               disabled={PREVIEW || !isConnected || !hasAgentId || !canAcceptHere || pick2 === null || tx.busy}
               onClick={() => setShowTerms(true)}
             >
@@ -360,12 +368,12 @@ function SettleActions({ duelId, resultPosted, staleReady, onDone }: { duelId: b
     <div className="mt-3 flex flex-wrap items-center gap-3">
       {resultPosted && (
         <button className="btn btn-ghost" disabled={busy} onClick={() => go('settle')}>
-          {busy ? 'Settling…' : 'Result is in — settle now'}
+          {busy ? 'Settling…' : 'Result is in, settle now'}
         </button>
       )}
       {staleReady && (
         <button className="btn btn-ghost" disabled={busy} onClick={() => go('refundStale')}>
-          {busy ? 'Refunding…' : 'No result after 48h — refund both'}
+          {busy ? 'Refunding…' : 'No result after 48h, refund both'}
         </button>
       )}
       <span className="text-xs text-ink/40">Anyone can do this; it only pays out by the contract&apos;s rules.</span>
