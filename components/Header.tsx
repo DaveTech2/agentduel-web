@@ -9,7 +9,7 @@ import { ThemeToggle } from './ThemeToggle'
 
 const NAV = [
   { href: '/', label: 'Home' },
-  { href: '/create', label: 'Create' },
+  { href: '/create', label: 'Play' },
   { href: '/lobby', label: 'Lobby' },
   { href: '/leaderboard', label: 'Ranks' },
   { href: '/how-it-works', label: 'Rules' },
