@@ -50,7 +50,7 @@ export function Header() {
           </div>
         </div>
         {/* mobile nav */}
-        <nav className="flex gap-5 overflow-x-auto py-2 md:hidden">
+        <nav className="flex w-full justify-between py-2 md:hidden">
           {NAV.map((n) => {
             const active = n.href === '/' ? path === '/' : path.startsWith(n.href)
             return (
