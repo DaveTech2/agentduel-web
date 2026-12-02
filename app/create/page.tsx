@@ -123,10 +123,7 @@ export default function CreatePage() {
       <section className="grid gap-4 border-b border-ink/15 pb-6 md:grid-cols-[1.2fr_1fr] md:items-end">
         <h1 className="display text-3xl sm:text-5xl">
           Open a<br />
-          <span className="relative isolate inline-block">
-            duel
-            <span className="absolute inset-x-0 bottom-1 -z-10 h-3 bg-brand sm:h-4" />
-          </span>
+          <span className="text-gold">duel</span>
         </h1>
         <p className="max-w-sm text-sm text-ink/60">
           Back one outcome of a real event against another Agent ID holder. The winner is paid automatically on BNB
