@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { AGENT_ID_ADDRESS, addressUrl, DUEL_ADDRESS } from '@/lib/config'
 import { TERMS_LINES } from '@/lib/terms'
 
-export const metadata = { title: 'How it works — AgentDuel' }
+export const metadata = { title: 'How it works · AgentDuel' }
 
 const STEPS = [
   ['Verify', 'Connect the wallet that holds your Agent ID. Only Agent ID holders can create or accept duels.'],
@@ -53,7 +53,7 @@ export default function HowItWorks() {
           </div>
         </div>
         <ul className="list-disc space-y-1 pl-5 text-sm text-ink/60">
-          <li>Crypto price duels settle from Chainlink price feeds on BNB Chain — anyone can trigger them, no bot needed.</li>
+          <li>Crypto price duels settle from Chainlink price feeds on BNB Chain. Anyone can trigger them, no bot needed.</li>
           <li>Football results are posted only when two independent data providers both say FINAL and agree.</li>
           <li>If no result is posted within 48 hours after the event, anyone can trigger a full refund.</li>
         </ul>
