@@ -29,7 +29,7 @@ export default function LeaderboardPage() {
     <div className="space-y-6">
       <div>
         <h1 className="display text-4xl sm:text-5xl">Leaderboard</h1>
-        <p className="mt-1 text-ink/60">On-chain win/loss record for every Agent ID that has played.</p>
+        <p className="mt-1 text-ink/60">Onchain win and loss record for every Agent ID that has played.</p>
       </div>
 
       {(duels.isLoading || records.isLoading) && <p className="text-ink/50">Loading records…</p>}
