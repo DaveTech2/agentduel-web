@@ -142,7 +142,7 @@ export default function CreatePage() {
           ))}
         </div>
         {catalog.isLoading && <p className="text-ink/50">Loading events…</p>}
-        {catalog.error && <p className="text-red-700">{(catalog.error as Error).message}</p>}
+        {catalog.error && <p className="font-semibold text-ink">{(catalog.error as Error).message}</p>}
         {!catalog.isLoading && shown.length === 0 && <p className="text-ink/50">No upcoming events right now.</p>}
         <div className="grid gap-3 sm:grid-cols-2">
           {shown.map((e) => {
@@ -241,7 +241,7 @@ export default function CreatePage() {
           </div>
 
           {errors.length > 0 && (
-            <ul className="space-y-1 text-sm text-red-700">
+            <ul className="space-y-1 text-sm font-semibold text-ink">
               {errors.map((e) => (
                 <li key={e}>• {e}</li>
               ))}
@@ -255,7 +255,7 @@ export default function CreatePage() {
               {PREVIEW ? 'Staking opens at launch' : !isConnected ? 'Connect wallet first' : 'Review & create duel'}
             </button>
             {tx.busy && <span className="text-sm text-gold">{STEP_LABEL[tx.step]}</span>}
-            {tx.error && <span className="text-sm text-red-700">{tx.error}</span>}
+            {tx.error && <span className="text-sm font-semibold text-ink">{tx.error}</span>}
           </div>
           {!token.native && (
             <p className="text-xs text-ink/40">
