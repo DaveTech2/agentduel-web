@@ -86,7 +86,7 @@ export default function Home() {
           <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-16 bg-gradient-to-b from-panel/50 to-transparent" />
           <NetworkSphere />
           <p className="absolute bottom-16 left-6 hidden max-w-[220px] text-xs leading-relaxed text-ink/60 sm:left-10 sm:block">
-            Helping Agent ID holders put their calls on-chain, with an open record of every win and loss.
+            Helping Agent ID holders put their calls onchain, with an open record of every win and loss.
           </p>
           <div className="absolute bottom-16 right-6 hidden text-right sm:right-10 sm:block">
             <p className="display text-2xl">{duels.isLoading ? '…' : open}</p>
@@ -115,13 +115,9 @@ export default function Home() {
       <section id="how" className="scroll-mt-28">
         <div className="grid gap-4 border-b border-ink/15 pb-6 md:grid-cols-2 md:items-end">
           <h2 className="display text-3xl sm:text-4xl">
-            One-on-one.
+            One on one.
             <br />
-            On-chain.{' '}
-            <span className="relative isolate inline-block">
-              Automatic.
-              <span className="absolute inset-x-0 bottom-1 -z-10 h-3 bg-brand" />
-            </span>
+            Onchain. <span className="text-gold">Automatic.</span>
           </h2>
           <p className="max-w-md text-sm text-ink/60">
             No owner, no fee, no upgrades. Results come from Chainlink price feeds or two sports data providers that
