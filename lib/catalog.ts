@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { keccak256, toBytes, type Hex } from 'viem'
 import { CATALOG_URL } from './config'
 
-export type EventType = 'crypto' | 'stock' | 'football' | 'esports'
+export type EventType = 'crypto' | 'stock' | 'football' | 'esports' | 'macro'
 
 export type CatalogEvent = {
   id: string
@@ -57,4 +57,5 @@ export const TYPE_LABEL: Record<EventType, string> = {
   stock: 'Stocks',
   football: 'Football',
   esports: 'Esports',
+  macro: 'Macro',
 }
