@@ -136,18 +136,15 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="flex flex-col items-start justify-between gap-5 rounded-[2rem] bg-[#0b0e11] p-6 text-white ring-1 ring-white/10 dark:bg-panel sm:flex-row sm:items-center sm:p-9">
-        <div>
-          <p className="eyebrow text-white/50">Ready</p>
-          <p className="display mt-2 text-2xl sm:text-3xl">
-            Take the <span className="text-brand">other side</span>
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/lobby" className="btn btn-yellow">
-            Browse open duels →
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0b0e11] px-5 py-4 text-white ring-1 ring-white/10 dark:bg-panel sm:px-6">
+        <p className="display text-base sm:text-xl">
+          Take the <span className="text-brand">other side</span>
+        </p>
+        <div className="flex gap-2">
+          <Link href="/lobby" className="btn btn-yellow px-4 py-2">
+            Browse duels →
           </Link>
-          <Link href="/create" className="btn border border-white/30 text-white hover:border-white">
+          <Link href="/create" className="btn border border-white/30 px-4 py-2 text-white hover:border-white">
             Open a duel
           </Link>
         </div>
