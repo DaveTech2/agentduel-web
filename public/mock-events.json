@@ -41,7 +41,7 @@
     {
       "id": "epl-2026-12-06-ars-che",
       "type": "football",
-      "name": "Arsenal vs Chelsea - Premier League",
+      "name": "Arsenal vs Chelsea · Premier League",
       "startsAt": "2026-12-06T17:30:00Z",
       "outcomes": [
         { "code": 1, "label": "Arsenal win" },
@@ -53,7 +53,7 @@
     {
       "id": "epl-2026-12-06-liv-mci",
       "type": "football",
-      "name": "Liverpool vs Manchester City - Premier League",
+      "name": "Liverpool vs Manchester City · Premier League",
       "startsAt": "2026-12-06T15:00:00Z",
       "outcomes": [
         { "code": 1, "label": "Liverpool win" },
