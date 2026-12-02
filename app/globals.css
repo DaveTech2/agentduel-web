@@ -14,7 +14,7 @@
   --mist: #f3f3f1;     /* page */
   --panel: #ffffff;    /* cards */
   --panel-2: #f7f7f5;  /* inputs */
-  --gold: #8a6500;     /* yellow-family text that stays readable */
+  --gold: #f0b90b;     /* Binance yellow, same everywhere */
   --bg-a: #f6f6f4;
   --bg-b: #e9e9e6;
   --glow: rgba(240, 185, 11, 0.16);
@@ -27,7 +27,7 @@
   --mist: #0b0e11;
   --panel: #181a20;
   --panel-2: #1e2329;
-  --gold: #fcd535;
+  --gold: #f0b90b;
   --bg-a: #0f1216;
   --bg-b: #0b0e11;
   --glow: rgba(240, 185, 11, 0.12);
@@ -37,7 +37,7 @@
 /* Palette: Binance yellow + black + white */
 @theme inline {
   --color-brand: #f0b90b;
-  --color-brand-2: #fcd535;
+  --color-brand-2: #f0b90b; /* one yellow only */
   --color-ink: var(--ink);
   --color-paper: var(--paper);
   --color-mist: var(--mist);
