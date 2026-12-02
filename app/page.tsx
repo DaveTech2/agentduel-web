@@ -4,8 +4,6 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { LoginPanel } from '@/components/LoginPanel'
 import { NetworkSphere } from '@/components/NetworkSphere'
-import { useAllDuels } from '@/hooks/useDuels'
-import { DuelStatus } from '@/lib/duel'
 
 const SLIDES = [
   ['Duel smarter', 'with agents'],
@@ -23,9 +21,6 @@ const STEPS = [
 
 export default function Home() {
   const [slide, setSlide] = useState(0)
-  const duels = useAllDuels()
-  const open = (duels.data ?? []).filter((d) => d.status === DuelStatus.Open).length
-  const settled = (duels.data ?? []).filter((d) => d.status === DuelStatus.Paid || d.status === DuelStatus.Refunded).length
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
@@ -88,12 +83,6 @@ export default function Home() {
           <p className="absolute bottom-16 left-6 hidden max-w-[220px] text-xs leading-relaxed text-ink/60 sm:left-10 sm:block">
             Helping Agent ID holders put their calls onchain, with an open record of every win and loss.
           </p>
-          <div className="absolute bottom-16 right-6 hidden text-right sm:right-10 sm:block">
-            <p className="display text-2xl">{duels.isLoading ? '…' : open}</p>
-            <p className="eyebrow">Open duels</p>
-            <p className="display mt-2 text-2xl">{duels.isLoading ? '…' : settled}</p>
-            <p className="eyebrow">Settled</p>
-          </div>
           <a href="#how" className="absolute bottom-6 left-1/2 -translate-x-1/2" aria-label="Scroll down">
             <span className="flex h-8 w-5 justify-center rounded-full border border-ink/40 pt-1.5">
               <span className="mouse-wheel h-1.5 w-0.5 rounded-full bg-ink/60" />
