@@ -68,7 +68,7 @@ export default function LobbyPage() {
           .
         </div>
       )}
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
         {list.map((d) => (
           <DuelCard key={d.id.toString()} duel={d} event={lookup.byEventId(d.eventId)} now={now} />
         ))}
