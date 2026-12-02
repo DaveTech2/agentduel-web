@@ -58,7 +58,7 @@ export default function LobbyPage() {
       </div>
 
       {duels.isLoading && <p className="text-ink/50">Loading duels…</p>}
-      {duels.error && <p className="text-red-700">{errMsg(duels.error)}</p>}
+      {duels.error && <p className="font-semibold text-ink">{errMsg(duels.error)}</p>}
       {!duels.isLoading && list.length === 0 && (
         <div className="card text-center text-ink/60">
           Nothing here yet.{' '}
