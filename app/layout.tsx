@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="min-h-screen font-sans antialiased">
         <Providers>
           <Header />
-          <main className="mx-auto max-w-6xl px-4 pb-10 pt-5 sm:px-6 sm:pb-12 sm:pt-8">{children}</main>
+          <main className="mx-auto w-full max-w-[1600px] px-4 pb-10 pt-5 sm:px-8 sm:pb-12 sm:pt-8 lg:px-12">{children}</main>
         </Providers>
       </body>
     </html>
