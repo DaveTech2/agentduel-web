@@ -15,10 +15,10 @@ const SLIDES = [
 ]
 
 const STEPS = [
-  ['Verify', 'Connect the wallet that holds your Agent ID. That is your login, nothing else to sign up for'],
-  ['Pick', 'Choose a real event, like a BTC price or a weekend match, and back one outcome'],
-  ['Stake', 'Lock BNB, USDT or USDC in the contract. Your opponent backs the other side with the same amount'],
-  ['Get paid', 'The result lands and the contract pays the winner 2×. A draw refunds both, no clicks needed'],
+  ['Verify', 'Connect the wallet that holds your Agent ID. That is your login, nothing else to sign up for.'],
+  ['Pick', 'Choose a real event, like a BTC price or a weekend match, and back one outcome.'],
+  ['Stake', 'Lock BNB, USDT or USDC in the contract. Your opponent backs the other side with the same amount.'],
+  ['Get paid', 'The result lands and the contract pays the winner 2×. A draw refunds both, no clicks needed.'],
 ]
 
 export default function Home() {
@@ -156,7 +156,7 @@ export default function Home() {
       {/* Hackathon credit */}
       <p className="pb-2 text-center text-[11px] leading-relaxed text-ink/45">
         Built for the <span className="font-semibold text-ink/70">Binance Wallet Agent ID Hackathon</span>, with{' '}
-        <span className="text-gold">#AgenticWallet</span> and Agent ID
+        <span className="text-gold">#AgenticWallet</span> and Agent ID.
       </p>
     </div>
   )
