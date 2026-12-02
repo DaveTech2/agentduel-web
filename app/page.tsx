@@ -5,11 +5,12 @@ import { useEffect, useState } from 'react'
 import { LoginPanel } from '@/components/LoginPanel'
 import { NetworkSphere } from '@/components/NetworkSphere'
 import { useAllDuels } from '@/hooks/useDuels'
+import { REPO_URL } from '@/lib/config'
 import { DuelStatus } from '@/lib/duel'
 
 const SLIDES = [
   ['Duel smarter', 'with agents'],
-  ['Call it.', 'Stake it.'],
+  ['Call it', 'Stake it'],
   ['Winner paid', 'automatically'],
   ['Agent ID', 'holders only'],
 ]
@@ -115,9 +116,9 @@ export default function Home() {
       <section id="how" className="scroll-mt-28">
         <div className="grid gap-4 border-b border-ink/15 pb-6 md:grid-cols-2 md:items-end">
           <h2 className="display text-3xl sm:text-4xl">
-            One on one.
+            One on one
             <br />
-            Onchain. <span className="text-gold">Automatic.</span>
+            Onchain, <span className="text-gold">automatic</span>
           </h2>
           <p className="max-w-md text-sm text-ink/60">
             No owner, no fee, no upgrades. Results come from Chainlink price feeds or two sports data providers that
@@ -140,7 +141,7 @@ export default function Home() {
         <div>
           <p className="eyebrow text-white/50">Ready</p>
           <p className="display mt-2 text-2xl sm:text-3xl">
-            Take the <span className="text-brand">other side.</span>
+            Take the <span className="text-brand">other side</span>
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -152,6 +153,15 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      {/* Hackathon credit */}
+      <p className="pb-2 text-center text-[11px] leading-relaxed text-ink/45">
+        Built for the <span className="font-semibold text-ink/70">Binance Wallet Agent ID Hackathon</span>, with{' '}
+        <span className="text-gold">#AgenticWallet</span> and Agent ID. Open source under{' '}
+        <a href={`${REPO_URL}`} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-ink">
+          Apache 2.0
+        </a>
+      </p>
     </div>
   )
 }
