@@ -50,7 +50,7 @@ export default function LobbyPage() {
           </button>
         ))}
         <span className="mx-1 w-px bg-ink/10" />
-        {(['all', 'crypto', 'football', 'stock', 'esports'] as const).map((t) => (
+        {(['all', 'crypto', 'football', 'esports', 'macro'] as const).map((t) => (
           <button key={t} className={`chip ${type === t ? 'chip-on' : ''}`} onClick={() => setType(t)}>
             {t === 'all' ? 'All' : TYPE_LABEL[t]}
           </button>
