@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation'
 import { AgentIdBadge } from './AgentIdBadge'
 import { ConnectButton } from './ConnectButton'
 import { Logo } from './Logo'
-import { ThemeToggle } from './ThemeToggle'
 
 const NAV = [
   { href: '/', label: 'Home' },
@@ -45,7 +44,6 @@ export function Header() {
             <div className="hidden lg:block">
               <AgentIdBadge />
             </div>
-            <ThemeToggle />
             <ConnectButton />
           </div>
         </div>
