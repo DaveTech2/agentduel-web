@@ -1,0 +1,175 @@
+@import 'tailwindcss';
+
+/*
+ * Look: light, minimal, thin lines, wide uppercase type, pill buttons, one warm glow.
+ * Palette: Binance yellow + black + white.
+ */
+/* Class-based dark mode: <html class="dark"> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Theme values flip here; utilities (text-ink, bg-panel, …) follow automatically. */
+:root {
+  --ink: #0b0e11;      /* main text / primary fills */
+  --paper: #ffffff;    /* text on ink fills */
+  --mist: #f3f3f1;     /* page */
+  --panel: #ffffff;    /* cards */
+  --panel-2: #f7f7f5;  /* inputs */
+  --gold: #8a6500;     /* yellow-family text that stays readable */
+  --bg-a: #f6f6f4;
+  --bg-b: #e9e9e6;
+  --glow: rgba(240, 185, 11, 0.16);
+  color-scheme: light;
+}
+
+.dark {
+  --ink: #eaecef;
+  --paper: #0b0e11;
+  --mist: #0b0e11;
+  --panel: #181a20;
+  --panel-2: #1e2329;
+  --gold: #fcd535;
+  --bg-a: #0f1216;
+  --bg-b: #0b0e11;
+  --glow: rgba(240, 185, 11, 0.12);
+  color-scheme: dark;
+}
+
+/* Palette: Binance yellow + black + white */
+@theme inline {
+  --color-brand: #f0b90b;
+  --color-brand-2: #fcd535;
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-gold: var(--gold);
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
+}
+
+html,
+body {
+  background: var(--mist);
+  color: var(--ink);
+}
+
+body {
+  background-image:
+    radial-gradient(60rem 28rem at 50% 110%, var(--glow), transparent 65%),
+    linear-gradient(180deg, var(--bg-a) 0%, var(--bg-b) 100%);
+  background-attachment: fixed;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: #000;
+}
+
+@layer components {
+  .display {
+    @apply font-[family-name:var(--font-display)] uppercase leading-[0.95] tracking-tight;
+  }
+  .eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.18em] text-ink/50;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply bg-ink text-paper shadow-[0_8px_30px_-8px_rgba(240,185,11,0.65)] hover:opacity-90 dark:bg-brand dark:text-black;
+  }
+  .btn-yellow {
+    @apply bg-brand text-ink hover:bg-brand-2;
+  }
+  .btn-light {
+    @apply border border-ink bg-panel text-ink hover:bg-ink hover:text-paper;
+  }
+  .btn-ghost {
+    @apply border border-ink/20 bg-transparent text-ink hover:border-ink;
+  }
+  .btn-warn {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+  .card {
+    @apply rounded-3xl border border-ink/10 bg-panel/80 p-5 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_20px_40px_-30px_rgba(11,14,17,0.35)] dark:shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_20px_40px_-30px_rgba(0,0,0,0.8)] backdrop-blur sm:p-6;
+  }
+  .label {
+    @apply mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-ink/50;
+  }
+  .input {
+    @apply w-full rounded-2xl border border-ink/15 bg-panel-2 px-4 py-3 text-sm outline-none transition focus:border-ink focus:bg-white;
+  }
+  .pill {
+    @apply inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em];
+  }
+  .pill-ok {
+    @apply bg-emerald-500/15 text-emerald-800 dark:text-emerald-300;
+  }
+  .pill-bad {
+    @apply bg-red-500/10 text-red-700 dark:text-red-300;
+  }
+  .pill-warn {
+    @apply bg-brand/25 text-ink dark:bg-brand/15 dark:text-brand-2;
+  }
+  .pill-live {
+    @apply bg-ink text-brand dark:bg-brand dark:text-black;
+  }
+  .pill-muted {
+    @apply bg-ink/[0.06] text-ink/60;
+  }
+  .chip {
+    @apply rounded-full border border-ink/15 px-4 py-2 text-xs font-medium uppercase tracking-[0.1em] text-ink/60 transition hover:border-ink hover:text-ink;
+  }
+  .chip-on {
+    @apply border-ink bg-ink text-paper hover:text-paper dark:border-brand dark:bg-brand dark:text-black;
+  }
+  .hairline {
+    @apply border-ink/10;
+  }
+}
+
+@keyframes pop {
+  0% { transform: translateY(6px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.animate-pop {
+  animation: pop 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.nav-glow {
+  position: relative;
+}
+.nav-glow::after {
+  content: '';
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: -13px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-brand);
+  box-shadow: 0 0 12px 2px rgba(240, 185, 11, 0.8);
+  animation: glow 2.4s ease-in-out infinite;
+}
+
+@keyframes wheel {
+  0% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(6px); opacity: 0; }
+  100% { opacity: 0; }
+}
+.mouse-wheel {
+  animation: wheel 1.6s ease-in-out infinite;
+}
+
+/* Dark mode: keep status colours readable on black */
+.dark .text-red-700,
+.dark .text-red-800 { color: #fca5a5; }
+.dark .text-emerald-700,
+.dark .text-emerald-800 { color: #6ee7b7; }
