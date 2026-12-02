@@ -5,12 +5,12 @@ import { TERMS_LINES } from '@/lib/terms'
 export const metadata = { title: 'Rules · AgentDuel' }
 
 const RULES = [
-  ['You need an Agent ID', 'Connect the wallet that holds it. That wallet is your account'],
-  ['Pick a side', 'Choose an event and the outcome you think will happen'],
-  ['Match the stake', 'Your opponent puts in the same amount on the other side'],
-  ['Winner takes both', 'The contract sends the full pot to the winner, usually within minutes'],
-  ['Draw means refund', 'If neither side wins, both of you get your stake back'],
-  ['No result, no loss', 'If nothing is posted 48 hours after the event, anyone can refund both players'],
+  ['You need an Agent ID', 'Connect the wallet that holds it. That wallet is your account.'],
+  ['Pick a side', 'Choose an event and the outcome you think will happen.'],
+  ['Match the stake', 'Your opponent puts in the same amount on the other side.'],
+  ['Winner takes both', 'The contract sends the full pot to the winner, usually within minutes.'],
+  ['Draw means refund', 'If neither side wins, both of you get your stake back.'],
+  ['No result, no loss', 'If nothing is posted 48 hours after the event, anyone can refund both players.'],
 ]
 
 export default function Rules() {
@@ -18,7 +18,7 @@ export default function Rules() {
     <div className="space-y-10">
       <header className="border-b border-ink/15 pb-6">
         <h1 className="display text-3xl sm:text-4xl">Rules</h1>
-        <p className="mt-2 max-w-lg text-sm text-ink/60">Short version first. The details are below if you want them</p>
+        <p className="mt-2 max-w-lg text-sm text-ink/60">Short version first. The details are below if you want them.</p>
       </header>
 
       <ol className="grid gap-x-10 sm:grid-cols-2">
@@ -38,15 +38,15 @@ export default function Rules() {
         <div className="space-y-3 text-sm text-ink/70">
           <p>
             A small bot wallet writes each result to the contract once. It is set when the contract is deployed and can
-            never be swapped out
+            never be swapped out.
           </p>
           <p>
             It can post a result and trigger the payout. It cannot touch anyone&apos;s money, change who is playing, or
-            edit a result after posting. The contract has no owner, no fee and no upgrade switch
+            edit a result after posting. The contract has no owner, no fee and no upgrade switch.
           </p>
           <p>
             Crypto prices come straight from Chainlink on BNB Chain, so anyone can settle those. Match results only go
-            in when two data providers agree on the final score
+            in when two data providers agree on the final score.
           </p>
         </div>
       </section>
