@@ -268,7 +268,7 @@ export function NetworkSphere({ className = '' }: { className?: string }) {
         ctx.lineWidth = 1
         ctx.strokeStyle = p.win ? `rgba(240,185,11,${0.85 * alpha})` : `rgba(${LINE},${0.25 * alpha})`
         ctx.stroke()
-        ctx.fillStyle = p.win ? `rgba(${dark ? '252,213,53' : '138,101,0'},${alpha})` : `rgba(${LINE},${0.6 * alpha})`
+        ctx.fillStyle = p.win ? `rgba(240,185,11,${alpha})` : `rgba(${LINE},${0.6 * alpha})`
         ctx.fillText(p.text, x, y + 0.5)
       }
     }
