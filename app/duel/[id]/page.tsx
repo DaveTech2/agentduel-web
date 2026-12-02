@@ -109,7 +109,7 @@ function DuelPage() {
   return (
     <div className="space-y-4">
       {search.get('created') && status === 'waiting' && (
-        <div className="animate-pop rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-sm">
+        <div className="animate-pop rounded-2xl border border-ink/20 bg-ink/[0.04] p-4 text-sm">
           <b>Duel created.</b> Share the link below. When someone accepts, you&apos;ll be paid automatically if you
           win. No more clicks needed.
         </div>
@@ -128,7 +128,7 @@ function DuelPage() {
           <StatusBadge status={status} />
           {!settled && (
             <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.14em] text-ink/45">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ink" />
               Live · updated {Math.max(0, Math.round((now - updatedAt) / 1000))}s ago
             </span>
           )}
@@ -137,8 +137,8 @@ function DuelPage() {
 
       {/* Payout hero: the demo moment */}
       {status === 'paid' && (
-        <div className="animate-pop overflow-hidden rounded-2xl border border-emerald-400/30 bg-gradient-to-br from-emerald-400/20 via-emerald-400/5 to-transparent p-5 text-center">
-          <p className="text-sm uppercase tracking-widest text-emerald-700/80">Paid automatically</p>
+        <div className="animate-pop overflow-hidden rounded-2xl border border-ink/20 bg-gradient-to-br from-brand/20 via-brand/5 to-transparent p-5 text-center">
+          <p className="text-sm uppercase tracking-widest text-ink/60">Paid automatically</p>
           <p className="display mt-2 text-3xl">{payout && 'amount' in payout && payout.amount ? `${fmtAmount(payout.amount, dec)} ${t?.symbol}` : potStr}</p>
           <p className="mt-2 text-ink/80">
             to <span className="font-mono">{winner ? shortAddr(winner) : 'the winner'}</span>
@@ -224,7 +224,7 @@ function DuelPage() {
         <div className="card space-y-4">
           <h2 className="text-lg font-bold">Take the other side</h2>
           {reservedFor && !isP2 && isConnected && (
-            <p className="text-sm text-red-700">This duel is reserved for {shortAddr(reservedFor)}. Connect with that address to accept.</p>
+            <p className="text-sm font-semibold text-ink">This duel is reserved for {shortAddr(reservedFor)}. Connect with that address to accept.</p>
           )}
           {remaining.length > 1 && (
             <div className="grid gap-2 sm:grid-cols-2">
@@ -245,7 +245,7 @@ function DuelPage() {
               {PREVIEW ? 'Staking opens at launch' : !isConnected ? 'Connect wallet to accept' : `Accept for ${stakeStr}`}
             </button>
             {tx.busy && <span className="text-sm text-ink">{STEP_LABEL[tx.step]}</span>}
-            {tx.error && <span className="text-sm text-red-700">{tx.error}</span>}
+            {tx.error && <span className="text-sm font-semibold text-ink">{tx.error}</span>}
           </div>
         </div>
       )}
@@ -301,7 +301,7 @@ function DuelPage() {
 function PlayerCard(props: { side: 'gold' | 'white'; title: string; addr: Address; pick: string; stake: string; you: boolean; won: boolean }) {
   const c = props.side === 'gold' ? 'text-gold border-brand/30' : 'text-ink border-ink/30'
   return (
-    <div className={`card ${props.won ? 'border-emerald-400/60 bg-emerald-400/[0.06]' : c.split(' ')[1]}`}>
+    <div className={`card ${props.won ? 'border-ink bg-ink/[0.04]' : c.split(' ')[1]}`}>
       <div className="flex items-center justify-between">
         <p className="text-xs uppercase tracking-wide text-ink/50">{props.title}</p>
         <div className="flex gap-1">
@@ -377,7 +377,7 @@ function SettleActions({ duelId, resultPosted, staleReady, onDone }: { duelId: b
         </button>
       )}
       <span className="text-xs text-ink/40">Anyone can do this; it only pays out by the contract&apos;s rules.</span>
-      {err && <span className="text-sm text-red-700">{err}</span>}
+      {err && <span className="text-sm font-semibold text-ink">{err}</span>}
     </div>
   )
 }
