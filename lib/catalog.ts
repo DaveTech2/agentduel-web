@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query'
 import { keccak256, toBytes, type Hex } from 'viem'
 import { CATALOG_URL } from './config'
 
-export type EventType = 'crypto' | 'stock' | 'football' | 'esports' | 'macro'
+export type EventType = 'crypto' | 'stock' | 'football' | 'esports'
 
 export type CatalogEvent = {
   id: string
@@ -50,12 +50,11 @@ export function useEventLookup() {
 }
 
 export const outcomeLabel = (ev: CatalogEvent | undefined, code: number | undefined) =>
-  ev?.outcomes.find((o) => o.code === code)?.label ?? (code ? `Outcome #${code}` : 'Not picked yet')
+  ev?.outcomes.find((o) => o.code === code)?.label ?? (code ? `Outcome #${code}` : '—')
 
 export const TYPE_LABEL: Record<EventType, string> = {
   crypto: 'Crypto',
   stock: 'Stocks',
   football: 'Football',
   esports: 'Esports',
-  macro: 'Macro',
 }
