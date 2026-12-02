@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react'
 import { LoginPanel } from '@/components/LoginPanel'
 import { NetworkSphere } from '@/components/NetworkSphere'
 import { useAllDuels } from '@/hooks/useDuels'
-import { REPO_URL } from '@/lib/config'
 import { DuelStatus } from '@/lib/duel'
 
 const SLIDES = [
@@ -16,10 +15,10 @@ const SLIDES = [
 ]
 
 const STEPS = [
-  ['Verify', 'Connect the wallet that holds your Agent ID. That is your login. Nothing else to sign up for.'],
-  ['Pick', 'Choose a real event, like a BTC price or a weekend match, and back one outcome.'],
-  ['Stake', 'Lock BNB, USDT or USDC in the contract. Your opponent backs the other side with the same amount.'],
-  ['Get paid', 'The result lands, the contract pays the winner 2×. A draw refunds both. No clicks needed.'],
+  ['Verify', 'Connect the wallet holding your Agent ID. That is your login'],
+  ['Pick', 'Choose a real event and back one outcome'],
+  ['Stake', 'Lock BNB, USDT or USDC. Your opponent matches it on the other side'],
+  ['Get paid', 'The winner gets 2× automatically. A draw refunds both'],
 ]
 
 export default function Home() {
@@ -125,12 +124,14 @@ export default function Home() {
             must agree. If no result arrives within 48 hours, anyone can trigger a full refund.
           </p>
         </div>
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid grid-cols-2 gap-x-5 lg:grid-cols-4">
           {STEPS.map(([t, d], i) => (
-            <li key={t} className="border-b border-ink/15 py-5 sm:pr-6 lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0">
-              <p className="eyebrow">{String(i + 1).padStart(3, '0')}</p>
-              <p className="display mt-3 text-lg">{t}</p>
-              <p className="mt-3 text-sm leading-relaxed text-ink/60">{d}</p>
+            <li key={t} className="border-b border-ink/10 py-3.5 lg:border-b-0 lg:border-r lg:px-5 lg:py-5 lg:first:pl-0 lg:last:border-r-0">
+              <p className="flex items-baseline gap-2">
+                <span className="font-[family-name:var(--font-mono)] text-[10px] text-gold">{String(i + 1).padStart(2, '0')}</span>
+                <span className="text-[15px] font-semibold tracking-tight">{t}</span>
+              </p>
+              <p className="mt-1 text-[13px] leading-snug text-ink/60">{d}</p>
             </li>
           ))}
         </ol>
@@ -153,15 +154,6 @@ export default function Home() {
           </Link>
         </div>
       </section>
-
-      {/* Hackathon credit */}
-      <p className="pb-2 text-center text-[11px] leading-relaxed text-ink/45">
-        Built for the <span className="font-semibold text-ink/70">Binance Wallet Agent ID Hackathon</span>, with{' '}
-        <span className="text-gold">#AgenticWallet</span> and Agent ID. Open source under{' '}
-        <a href={`${REPO_URL}`} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-ink">
-          Apache 2.0
-        </a>
-      </p>
     </div>
   )
 }
