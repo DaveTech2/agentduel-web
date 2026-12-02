@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { useEffect, useState, type ReactNode } from 'react'
 import { WagmiProvider } from 'wagmi'
 import { config } from '@/lib/wagmi'
+import { ThemeToggle } from './ThemeToggle'
 
 export function Providers({ children }: { children: ReactNode }) {
   const [queryClient] = useState(() => new QueryClient())
@@ -15,7 +16,14 @@ export function Providers({ children }: { children: ReactNode }) {
   return (
     <WagmiProvider config={config}>
       <QueryClientProvider client={queryClient}>
-        {mounted ? children : <div className="min-h-screen" />}
+        {mounted ? (
+          <>
+            {children}
+            <ThemeToggle />
+          </>
+        ) : (
+          <div className="min-h-screen" />
+        )}
       </QueryClientProvider>
     </WagmiProvider>
   )
