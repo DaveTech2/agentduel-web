@@ -47,6 +47,12 @@
 
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-text-size-adjust: 100%;
 }
 
 html,
@@ -70,13 +76,13 @@ body {
 
 @layer components {
   .display {
-    @apply font-[family-name:var(--font-display)] uppercase leading-[0.95] tracking-tight;
+    @apply font-[family-name:var(--font-display)] font-medium uppercase leading-[1.02] tracking-[-0.03em];
   }
   .eyebrow {
-    @apply text-[11px] font-medium uppercase tracking-[0.18em] text-ink/50;
+    @apply text-[10px] font-semibold uppercase tracking-[0.2em] text-ink/50;
   }
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] transition disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40;
   }
   .btn-primary {
     @apply bg-ink text-paper shadow-[0_8px_30px_-8px_rgba(240,185,11,0.65)] hover:opacity-90 dark:bg-brand dark:text-black;
@@ -94,13 +100,13 @@ body {
     @apply bg-red-600 text-white hover:bg-red-700;
   }
   .card {
-    @apply rounded-3xl border border-ink/10 bg-panel/80 p-5 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_20px_40px_-30px_rgba(11,14,17,0.35)] dark:shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_20px_40px_-30px_rgba(0,0,0,0.8)] backdrop-blur sm:p-6;
+    @apply rounded-2xl border border-ink/10 bg-panel/80 p-4 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_20px_40px_-30px_rgba(11,14,17,0.35)] dark:shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_20px_40px_-30px_rgba(0,0,0,0.8)] backdrop-blur sm:p-5;
   }
   .label {
-    @apply mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-ink/50;
+    @apply mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/50;
   }
   .input {
-    @apply w-full rounded-2xl border border-ink/15 bg-panel-2 px-4 py-3 text-sm outline-none transition focus:border-ink focus:bg-white;
+    @apply w-full rounded-xl border border-ink/15 bg-panel-2 px-3.5 py-2.5 text-sm outline-none transition focus:border-ink focus:bg-white;
   }
   .pill {
     @apply inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em];
@@ -121,7 +127,7 @@ body {
     @apply bg-ink/[0.06] text-ink/60;
   }
   .chip {
-    @apply rounded-full border border-ink/15 px-4 py-2 text-xs font-medium uppercase tracking-[0.1em] text-ink/60 transition hover:border-ink hover:text-ink;
+    @apply rounded-full border border-ink/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-ink/60 transition hover:border-ink hover:text-ink;
   }
   .chip-on {
     @apply border-ink bg-ink text-paper hover:text-paper dark:border-brand dark:bg-brand dark:text-black;
@@ -173,3 +179,61 @@ body {
 .dark .text-red-800 { color: #fca5a5; }
 .dark .text-emerald-700,
 .dark .text-emerald-800 { color: #6ee7b7; }
+
+/* Readable body text */
+p { text-wrap: pretty; }
+h1, h2 { text-wrap: balance; }
+
+/* ---------- Animated logo ---------- */
+.logo-bg { fill: var(--color-brand); }
+.logo-blade path {
+  stroke: #0b0e11;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  fill: none;
+}
+.logo-mark { overflow: visible; }
+.logo-blade { transform-origin: 16px 16.5px; transform-box: view-box; }
+.logo-blade-a { animation: blade-a 3.2s cubic-bezier(.7,0,.2,1) infinite; }
+.logo-blade-b { animation: blade-b 3.2s cubic-bezier(.7,0,.2,1) infinite; }
+.logo-spark {
+  fill: #fff7d1;
+  opacity: 0;
+  transform-origin: 16px 16.5px;
+  transform-box: view-box;
+  animation: spark 3.2s ease-out infinite;
+}
+.logo-mark::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 30%;
+  box-shadow: 0 0 0 0 rgba(240, 185, 11, 0.55);
+  animation: logo-pulse 3.2s ease-out infinite;
+}
+.logo-link:hover .logo-blade-a,
+.logo-link:hover .logo-blade-b,
+.logo-link:hover .logo-spark { animation-duration: 1.2s; }
+
+@keyframes blade-a {
+  0%, 10% { transform: translateX(-7px) rotate(-14deg); opacity: 0.35; }
+  28% { transform: translateX(1.5px) rotate(3deg); opacity: 1; }
+  36%, 100% { transform: translateX(0) rotate(0); opacity: 1; }
+}
+@keyframes blade-b {
+  0%, 10% { transform: translateX(7px) rotate(14deg); opacity: 0.35; }
+  28% { transform: translateX(-1.5px) rotate(-3deg); opacity: 1; }
+  36%, 100% { transform: translateX(0) rotate(0); opacity: 1; }
+}
+@keyframes spark {
+  0%, 28% { opacity: 0; transform: scale(0.2); }
+  32% { opacity: 1; transform: scale(1.6); }
+  48%, 100% { opacity: 0; transform: scale(2.4); }
+}
+@keyframes logo-pulse {
+  0%, 28% { box-shadow: 0 0 0 0 rgba(240, 185, 11, 0.55); }
+  60%, 100% { box-shadow: 0 0 0 10px rgba(240, 185, 11, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-blade-a, .logo-blade-b, .logo-spark, .logo-mark::after { animation: none; }
+}
