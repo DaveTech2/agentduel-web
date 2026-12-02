@@ -50,7 +50,7 @@ export function useEventLookup() {
 }
 
 export const outcomeLabel = (ev: CatalogEvent | undefined, code: number | undefined) =>
-  ev?.outcomes.find((o) => o.code === code)?.label ?? (code ? `Outcome #${code}` : '—')
+  ev?.outcomes.find((o) => o.code === code)?.label ?? (code ? `Outcome #${code}` : 'Not picked yet')
 
 export const TYPE_LABEL: Record<EventType, string> = {
   crypto: 'Crypto',
