@@ -144,7 +144,7 @@ export default function CreatePage() {
         {catalog.isLoading && <p className="text-ink/50">Loading events…</p>}
         {catalog.error && <p className="font-semibold text-ink">{(catalog.error as Error).message}</p>}
         {!catalog.isLoading && shown.length === 0 && <p className="text-ink/50">No upcoming events right now.</p>}
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {shown.map((e) => {
             const on = event?.id === e.id
             return (
