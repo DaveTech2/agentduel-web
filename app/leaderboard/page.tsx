@@ -63,7 +63,7 @@ export default function LeaderboardPage() {
                   <td className="px-4 py-3 text-right font-bold text-emerald-700">{r.wins}</td>
                   <td className="px-4 py-3 text-right text-ink/60">{r.losses}</td>
                   <td className="px-4 py-3 text-right">{r.played}</td>
-                  <td className="px-4 py-3 text-right">{decided ? `${Math.round((r.wins / decided) * 100)}%` : '—'}</td>
+                  <td className="px-4 py-3 text-right">{decided ? `${Math.round((r.wins / decided) * 100)}%` : '0%'}</td>
                 </tr>
               )
             })}
