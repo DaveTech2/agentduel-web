@@ -119,9 +119,9 @@ export default function CreatePage() {
   const outcomeText = event?.outcomes.find((o) => o.code === outcome)?.label
 
   return (
-    <div className="space-y-10">
-      <section className="grid gap-6 border-b border-ink/15 pb-8 md:grid-cols-[1.2fr_1fr] md:items-end">
-        <h1 className="display text-4xl sm:text-6xl">
+    <div className="space-y-7">
+      <section className="grid gap-4 border-b border-ink/15 pb-6 md:grid-cols-[1.2fr_1fr] md:items-end">
+        <h1 className="display text-3xl sm:text-5xl">
           Open a<br />
           <span className="relative isolate inline-block">
             duel
@@ -130,13 +130,13 @@ export default function CreatePage() {
         </h1>
         <p className="max-w-sm text-sm text-ink/60">
           Back one outcome of a real event against another Agent ID holder. The winner is paid automatically on BNB
-          Chain — nobody holds your money.
+          Chain. Nobody holds your money.
         </p>
       </section>
 
       {/* Step 1: event */}
       <section className="space-y-3">
-        <h2 className="eyebrow">01 / 03 — Pick an event</h2>
+        <h2 className="eyebrow">01 / 03 · Pick an event</h2>
         <div className="flex flex-wrap gap-2">
           {(['all', ...types] as const).map((t) => (
             <button key={t} className={`chip ${typeFilter === t ? 'chip-on' : ''}`} onClick={() => setTypeFilter(t)}>
@@ -170,7 +170,7 @@ export default function CreatePage() {
 
       {event && (
         <section id="step-2" className="space-y-3">
-          <h2 className="eyebrow">02 / 03 — Back an outcome</h2>
+          <h2 className="eyebrow">02 / 03 · Back an outcome</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {event.outcomes.map((o) => (
               <button
@@ -190,7 +190,7 @@ export default function CreatePage() {
 
       {event && outcome !== null && (
         <section className="space-y-4">
-          <h2 className="eyebrow">03 / 03 — Stake &amp; terms</h2>
+          <h2 className="eyebrow">03 / 03 · Stake &amp; terms</h2>
           <div className="card grid gap-4 sm:grid-cols-2">
             <div>
               <span className="label">Token</span>
@@ -254,7 +254,7 @@ export default function CreatePage() {
           <AgentIdGate />
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <button className="btn btn-primary sm:w-60" disabled={!canSubmit} onClick={() => setShowTerms(true)}>
+            <button className="btn btn-primary" disabled={!canSubmit} onClick={() => setShowTerms(true)}>
               {PREVIEW ? 'Staking opens at launch' : !isConnected ? 'Connect wallet first' : 'Review & create duel'}
             </button>
             {tx.busy && <span className="text-sm text-gold">{STEP_LABEL[tx.step]}</span>}
@@ -262,7 +262,7 @@ export default function CreatePage() {
           </div>
           {!token.native && (
             <p className="text-xs text-ink/40">
-              You approve the exact stake only — never an unlimited allowance. That&apos;s one extra wallet prompt.
+              You approve the exact stake only, never an unlimited allowance. That&apos;s one extra wallet prompt.
             </p>
           )}
         </section>
