@@ -97,7 +97,7 @@ body {
     @apply border border-ink/20 bg-transparent text-ink hover:border-ink;
   }
   .btn-warn {
-    @apply bg-red-600 text-white hover:bg-red-700;
+    @apply bg-ink text-paper hover:opacity-90;
   }
   .card {
     @apply rounded-2xl border border-ink/10 bg-panel/80 p-4 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_20px_40px_-30px_rgba(11,14,17,0.35)] dark:shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_20px_40px_-30px_rgba(0,0,0,0.8)] backdrop-blur sm:p-5;
@@ -112,10 +112,10 @@ body {
     @apply inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em];
   }
   .pill-ok {
-    @apply bg-emerald-500/15 text-emerald-800 dark:text-emerald-300;
+    @apply bg-ink text-paper;
   }
   .pill-bad {
-    @apply bg-red-500/10 text-red-700 dark:text-red-300;
+    @apply border border-ink/30 text-ink;
   }
   .pill-warn {
     @apply bg-brand/25 text-ink dark:bg-brand/15 dark:text-brand-2;
@@ -174,11 +174,6 @@ body {
   animation: wheel 1.6s ease-in-out infinite;
 }
 
-/* Dark mode: keep status colours readable on black */
-.dark .text-red-700,
-.dark .text-red-800 { color: #fca5a5; }
-.dark .text-emerald-700,
-.dark .text-emerald-800 { color: #6ee7b7; }
 
 /* Readable body text */
 p { text-wrap: pretty; }
