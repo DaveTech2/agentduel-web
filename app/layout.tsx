@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { JetBrains_Mono, Manrope, Unbounded } from 'next/font/google'
 import type { ReactNode } from 'react'
-import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { Providers } from '@/components/Providers'
 import { SITE_URL } from '@/lib/config'
@@ -31,7 +30,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Providers>
           <Header />
           <main className="mx-auto w-full max-w-[1600px] px-4 pb-10 pt-5 sm:px-8 sm:pb-12 sm:pt-8 lg:px-12">{children}</main>
-          <Footer />
         </Providers>
       </body>
     </html>
