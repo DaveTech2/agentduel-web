@@ -1,6 +1,6 @@
 # AgentDuel — web (Person B)
 
-Next.js 15 + wagmi v2 + viem + Tailwind v4. Light minimal design (wide uppercase type, hairlines, pill buttons, glowing orb) in Binance yellow / black / white; colors live at the top of `app/globals.css`. Injected wallets only (Binance Wallet app browser, Binance Wallet extension, MetaMask). **No WalletConnect, no QR code.**
+Next.js 15 + wagmi v2 + viem + Tailwind v4. Light minimal design (wide uppercase type, hairlines, pill buttons, glowing orb) in Binance yellow / black / white; colors live at the top of `app/globals.css`. The connect button opens a wallet picker: any installed wallet, or a link that opens the site inside the Binance, MetaMask, Trust, OKX or Bitget app (`lib/wallets.ts`). **No WalletConnect, no QR code.**
 
 ## Run it
 

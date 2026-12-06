@@ -1,66 +1,41 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import { useChainId, useConnect, useDisconnect, useSwitchChain } from 'wagmi'
+import { useState } from 'react'
+import { useAccount, useDisconnect, useSwitchChain } from 'wagmi'
 import { bsc } from 'wagmi/chains'
 import { useAgentId } from '@/hooks/useAgentId'
 import { shortAddr } from '@/lib/format'
 import { AgentLookup } from './AgentLookup'
+import { WalletPicker } from './WalletPicker'
 
 /**
- * The "login": connect an injected wallet (no QR) -> BNB Chain -> Agent ID check.
+ * The "login": pick and connect a wallet (no QR) -> BNB Chain -> Agent ID check.
  * Nothing is stored on a server; "logged in" just means a verified wallet is connected.
  */
 export function LoginPanel() {
   const { address, isConnected, isLoading, hasAgentId, error: agentError, refetch } = useAgentId()
-  const chainId = useChainId()
-  const { connect, connectors, isPending, error } = useConnect()
+  const { chainId } = useAccount() // the wallet's real network
   const { disconnect } = useDisconnect()
   const { switchChain, isPending: switching } = useSwitchChain()
-  const [hasProvider, setHasProvider] = useState(true)
-  const [copied, setCopied] = useState(false)
-
-  useEffect(() => {
-    setHasProvider(!!(window as unknown as { ethereum?: unknown }).ethereum)
-  }, [])
-
-  const doConnect = () => {
-    const c = connectors[0]
-    if (c) connect({ connector: c, chainId: bsc.id })
-  }
+  const [picking, setPicking] = useState(false)
 
   // 1. not connected
   if (!isConnected) {
     return (
       <div className="space-y-4">
         <div className="flex flex-wrap gap-3">
-          {hasProvider ? (
-            <button className="btn btn-primary" onClick={doConnect} disabled={isPending}>
-              {isPending ? 'Connecting…' : 'Connect wallet'} <span aria-hidden>→</span>
-            </button>
-          ) : (
-            <button
-              className="btn btn-primary"
-              onClick={() => {
-                navigator.clipboard?.writeText(window.location.href)
-                setCopied(true)
-                setTimeout(() => setCopied(false), 1500)
-              }}
-            >
-              {copied ? 'Link copied ✓' : 'Copy link for Binance Wallet'}
-            </button>
-          )}
+          <button className="btn btn-primary" onClick={() => setPicking(true)}>
+            Connect wallet <span aria-hidden>→</span>
+          </button>
           <Link href="/how-it-works" className="btn btn-light">
             How it works
           </Link>
         </div>
         <p className="max-w-sm text-xs text-ink/85 font-medium">
-          {hasProvider
-            ? 'Binance Wallet app browser, Binance Wallet extension or MetaMask. No QR code, no seed phrase, nothing stored on our side.'
-            : 'No wallet in this browser. Open the link inside the Binance Wallet app browser, or use the Binance Wallet extension / MetaMask on desktop.'}
+          Binance Wallet, MetaMask, Trust, OKX, Bitget and more. No QR code, no seed phrase, nothing stored on our side.
         </p>
-        {error && <p className="text-xs font-semibold text-ink">{error.message.split('\n')[0]}</p>}
+        {picking && <WalletPicker onClose={() => setPicking(false)} />}
         <div className="max-w-sm border-t border-ink/10 pt-4">
           <p className="mb-2 text-xs font-semibold">Agent ID on your Agentic Wallet? Check it here instead:</p>
           <AgentLookup compact />
@@ -107,7 +82,13 @@ export function LoginPanel() {
           Only Agent ID holders can play. Claim one in the Binance App (Binance Wallet → Agent ID banner, using an
           Agentic Wallet), then connect with the same address that holds it.
         </p>
-        <button className="btn btn-ghost" onClick={() => disconnect()}>
+        <button
+          className="btn btn-ghost"
+          onClick={() => {
+            disconnect()
+            setPicking(true)
+          }}
+        >
           Use another wallet
         </button>
       </div>

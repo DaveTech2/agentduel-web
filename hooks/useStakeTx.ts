@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { erc20Abi, zeroAddress, type Address, type Hex, type TransactionReceipt } from 'viem'
 import { bsc } from 'viem/chains'
-import { useAccount, useChainId, usePublicClient, useSwitchChain, useWriteContract } from 'wagmi'
+import { useAccount, usePublicClient, useSwitchChain, useWriteContract } from 'wagmi'
 import { DUEL_ADDRESS } from '@/lib/config'
 import { errMsg } from '@/lib/format'
 
@@ -14,10 +14,9 @@ export type TxStep = 'idle' | 'switching' | 'checking' | 'approving' | 'signing'
  * then the duel call. BNB skips approve and sends value.
  */
 export function useStakeTx() {
-  const { address } = useAccount()
+  const { address, chainId } = useAccount() // the wallet's real network
   const client = usePublicClient({ chainId: bsc.id })
   const { writeContractAsync } = useWriteContract()
-  const chainId = useChainId()
   const { switchChainAsync } = useSwitchChain()
   const [step, setStep] = useState<TxStep>('idle')
   const [error, setError] = useState<string | null>(null)
