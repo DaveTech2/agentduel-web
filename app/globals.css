@@ -9,7 +9,7 @@
 
 /* Theme values flip here; utilities (text-ink, bg-panel, …) follow automatically. */
 :root {
-  --ink: #0b0e11;      /* main text / primary fills */
+  --ink: #000000;      /* main text / primary fills */
   --paper: #ffffff;    /* text on ink fills */
   --mist: #f3f3f1;     /* page */
   --panel: #ffffff;    /* cards */
@@ -23,14 +23,14 @@
 
 .dark {
   --ink: #eaecef;
-  --paper: #0b0e11;
-  --mist: #0b0e11;
-  --panel: #181a20;
-  --panel-2: #1e2329;
+  --paper: #000000;
+  --mist: #000000;
+  --panel: #000000;
+  --panel-2: #0a0a0a;
   --gold: #f0b90b;
-  --bg-a: #0f1216;
-  --bg-b: #0b0e11;
-  --glow: rgba(240, 185, 11, 0.12);
+  --bg-a: #000000;
+  --bg-b: #000000;
+  --glow: transparent; /* keeps the page true black */
   color-scheme: dark;
 }
 
@@ -100,13 +100,13 @@ body {
     @apply bg-ink text-paper hover:opacity-90;
   }
   .card {
-    @apply rounded-2xl border border-ink/10 bg-panel/80 p-4 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_20px_40px_-30px_rgba(11,14,17,0.35)] dark:shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_20px_40px_-30px_rgba(0,0,0,0.8)] backdrop-blur sm:p-5;
+    @apply rounded-2xl border border-ink/10 bg-panel/80 p-4 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_20px_40px_-30px_rgba(0,0,0,0.35)] dark:shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_20px_40px_-30px_rgba(0,0,0,0.8)] backdrop-blur sm:p-5;
   }
   .label {
     @apply mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/85;
   }
   .input {
-    @apply w-full rounded-xl border border-ink/15 bg-panel-2 px-3.5 py-2.5 text-sm outline-none transition focus:border-ink focus:bg-white;
+    @apply w-full rounded-xl border border-ink/15 bg-panel-2 px-3.5 py-2.5 text-sm outline-none transition focus:border-ink focus:bg-panel;
   }
   .pill {
     @apply inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em];
@@ -190,7 +190,7 @@ h1, h2 { text-wrap: balance; }
 /* ---------- Animated logo ---------- */
 .logo-bg { fill: var(--color-brand); }
 .logo-blade path {
-  stroke: #0b0e11;
+  stroke: #000000;
   stroke-width: 2.6;
   stroke-linecap: round;
   fill: none;

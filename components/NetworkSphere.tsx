@@ -115,7 +115,7 @@ export function NetworkSphere({ className = '' }: { className?: string }) {
       if (!reduce) rotY += spin
 
       // theme-aware line colour: black on light, soft white on dark
-      const LINE = document.documentElement.classList.contains('dark') ? '234,236,239' : '11,14,17'
+      const LINE = document.documentElement.classList.contains('dark') ? '234,236,239' : '0,0,0'
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
       const cx = w / 2
@@ -230,7 +230,7 @@ export function NetworkSphere({ className = '' }: { className?: string }) {
           pops.push({ node, win, text: `${win ? '+' : '-'}$${fmt(amt)}`, born: time, life: 110 + rand() * 40 })
         }
       }
-      const dark = LINE !== '11,14,17'
+      const dark = LINE !== '0,0,0'
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
       for (let i = pops.length - 1; i >= 0; i--) {
@@ -258,7 +258,7 @@ export function NetworkSphere({ className = '' }: { className?: string }) {
         const h = size + 9
         ctx.beginPath()
         ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2)
-        ctx.fillStyle = dark ? `rgba(11,14,17,${0.82 * alpha})` : `rgba(255,255,255,${0.9 * alpha})`
+        ctx.fillStyle = dark ? `rgba(0,0,0,${0.82 * alpha})` : `rgba(255,255,255,${0.9 * alpha})`
         if (p.win) {
           ctx.shadowColor = `rgba(240,185,11,${0.8 * alpha})`
           ctx.shadowBlur = 14

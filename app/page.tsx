@@ -42,7 +42,7 @@ export default function Home() {
   return (
     <div className="space-y-10 sm:space-y-12">
       {/* HERO / LOGIN */}
-      <section className="relative overflow-hidden rounded-[2rem] border border-ink/10 bg-gradient-to-b from-panel/70 to-panel/20 dark:from-panel/60 dark:to-transparent shadow-[0_40px_80px_-50px_rgba(11,14,17,0.5)]">
+      <section className="relative overflow-hidden rounded-[2rem] border border-ink/10 bg-gradient-to-b from-panel/70 to-panel/20 dark:from-panel/60 dark:to-transparent shadow-[0_40px_80px_-50px_rgba(0,0,0,0.5)]">
         <div className="grid gap-6 px-5 pt-7 sm:px-10 sm:pt-10 md:grid-cols-[1.15fr_1fr_auto]">
           <div>
             <h1 key={slide} className="display animate-pop text-[2rem] sm:text-5xl lg:text-6xl">
@@ -125,7 +125,7 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0b0e11] px-5 py-4 text-white ring-1 ring-white/10 dark:bg-panel sm:px-6">
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#000000] px-5 py-4 text-white ring-1 ring-white/10 dark:bg-panel sm:px-6">
         <p className="display text-base sm:text-xl">
           Take the <span className="text-brand">other side</span>
         </p>

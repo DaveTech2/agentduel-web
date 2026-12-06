@@ -10,13 +10,13 @@ export function ThemeToggle() {
   useEffect(() => {
     const dark = document.documentElement.classList.contains('dark')
     setMode(dark ? 'dark' : 'light')
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0b0e11' : '#f3f3f1')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#000000' : '#f3f3f1')
   }, [])
 
   function toggle() {
     const next: Mode = mode === 'dark' ? 'light' : 'dark'
     document.documentElement.classList.toggle('dark', next === 'dark')
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0b0e11' : '#f3f3f1')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#000000' : '#f3f3f1')
     try {
       localStorage.setItem('ad-theme', next)
     } catch {
