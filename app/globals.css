@@ -105,13 +105,15 @@ body {
   .label {
     @apply mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/85;
   }
+  /* Black with white text in both themes and every state, so typing is always readable */
   .input {
-    @apply w-full rounded-xl border border-ink/15 bg-panel-2 px-3.5 py-2.5 text-base font-semibold text-black caret-brand outline-none transition placeholder:font-normal placeholder:text-ink/60 focus:border-brand focus:bg-panel dark:border-ink/30 dark:text-white;
+    @apply w-full rounded-xl border border-white/30 bg-black px-3.5 py-2.5 text-base font-semibold text-white caret-brand outline-none transition-colors placeholder:font-normal placeholder:text-white/60 focus:border-brand;
+    color-scheme: dark;
   }
-  /* Browser autofill paints its own pale background: keep ours so the text stays readable */
+  /* Browser autofill paints its own pale background: cover it */
   .input:-webkit-autofill {
-    -webkit-text-fill-color: var(--ink);
-    box-shadow: 0 0 0 100px var(--panel-2) inset;
+    -webkit-text-fill-color: #fff;
+    box-shadow: 0 0 0 100px #000 inset;
   }
   .pill {
     @apply inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em];
