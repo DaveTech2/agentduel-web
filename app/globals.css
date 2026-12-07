@@ -106,7 +106,12 @@ body {
     @apply mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/85;
   }
   .input {
-    @apply w-full rounded-xl border border-ink/15 bg-panel-2 px-3.5 py-2.5 text-sm outline-none transition focus:border-ink focus:bg-panel;
+    @apply w-full rounded-xl border border-ink/15 bg-panel-2 px-3.5 py-2.5 text-base font-semibold text-black caret-brand outline-none transition placeholder:font-normal placeholder:text-ink/60 focus:border-brand focus:bg-panel dark:border-ink/30 dark:text-white;
+  }
+  /* Browser autofill paints its own pale background: keep ours so the text stays readable */
+  .input:-webkit-autofill {
+    -webkit-text-fill-color: var(--ink);
+    box-shadow: 0 0 0 100px var(--panel-2) inset;
   }
   .pill {
     @apply inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em];
