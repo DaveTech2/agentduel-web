@@ -106,7 +106,38 @@ body {
     @apply mb-1.5 block text-[10px] font-semibold uppercase tracking-[0.18em] text-ink/85;
   }
   .input {
-    @apply w-full rounded-xl border border-ink/15 bg-panel-2 px-3.5 py-2.5 text-sm outline-none transition focus:border-ink focus:bg-white;
+    @apply w-full rounded-xl border border-ink/15 bg-panel-2 px-3.5 py-2.5 text-base text-ink outline-none transition focus:border-ink focus:bg-panel-2;
+    color: var(--ink);
+    background-color: var(--panel-2);
+    caret-color: var(--ink);
+    -webkit-text-fill-color: var(--ink);
+    color-scheme: inherit;
+    font-size: 16px; /* iOS Safari zooms the page if the focused field is under 16px */
+  }
+  .input::placeholder {
+    color: color-mix(in oklab, var(--ink) 45%, transparent);
+    -webkit-text-fill-color: color-mix(in oklab, var(--ink) 45%, transparent);
+    opacity: 1;
+  }
+  .input:focus,
+  .input:focus-visible {
+    background-color: var(--panel-2);
+    color: var(--ink);
+    -webkit-text-fill-color: var(--ink);
+    caret-color: var(--ink);
+  }
+  .dark .input {
+    color-scheme: dark;
+  }
+  /* iOS/Safari autofill otherwise paints a white or yellow box and can hide typed text */
+  .input:-webkit-autofill,
+  .input:-webkit-autofill:hover,
+  .input:-webkit-autofill:focus,
+  .input:-webkit-autofill:active {
+    -webkit-text-fill-color: var(--ink) !important;
+    caret-color: var(--ink);
+    box-shadow: 0 0 0 1000px var(--panel-2) inset;
+    transition: background-color 9999s ease-out 0s;
   }
   .pill {
     @apply inline-flex items-center whitespace-nowrap rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.1em];
